@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>وكيل AI — الرد المباشر على فيسبوك وتيك توك وكل منصات التواصل</title>
+  <meta name="description" content="وكيل AI للردود المباشرة وحل الأسئلة على منصات التواصل الاجتماعي بسهولة وأمان." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="وكيل AI — الرد المباشر على منصات التواصل" />
+  <meta property="og:description" content="منصة ذكية للرد المباشر وإدارة التعليقات والرسائل بأمان من أي جهاز." />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%232563eb%22/><text x=%2250%25%22 y=%2255%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2260%22 font-family=%22sans-serif%22>و</text></svg>" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 0; min-height: 100vh; }
+    .nav-scroll::-webkit-scrollbar { display: none; }
+    .nav-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; color: black !important; }
+      #print-invoice-area { display: block !important; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
+
+  <!-- Header -->
+  <header class="no-print sticky top-0 z-30 bg-[var(--card)] border-b border-[var(--border)]">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center font-bold text-lg shrink-0">و</div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-bold truncate">وكيل AI للردود المباشرة</h1>
+            <span class="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--success)]">
+              <span class="w-2 h-2 rounded-full bg-[var(--success)]"></span>
+              <span data-i18n="status_online">14 منصة متصلة</span>
+            </span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] truncate" data-i18n="subtitle">
+            فيسبوك • تيك توك • إنستغرام • واتساب • يوتيوب • X • حل الأسئلة مباشرة بدون المساس بإعدادات الجوال
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <select id="ui-lang-select" aria-label="Language" class="bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)] rounded-lg px-2 py-1.5 text-xs max-w-[125px] sm:max-w-[160px]">
+          <option value="ar">العربية (RTL)</option>
+          <option value="en">English (LTR)</option>
+          <option value="fr">Français (LTR)</option>
+          <option value="tr">Türkçe (LTR)</option>
+          <option value="ur">اردو (RTL)</option>
+        </select>
+        <button id="btn-open-api" class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-2.5 py-1.5 text-xs font-medium whitespace-nowrap">
+          ⚙️ <span class="hidden sm:inline" data-i18n="api_settings">إعدادات AI</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="max-w-7xl mx-auto px-3 sm:px-5 border-t border-[var(--border)] flex items-center gap-1 overflow-x-auto nav-scroll whitespace-nowrap py-1.5">
+      <button data-tab="socials" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium" data-i18n="tab_socials">🔥 الرد على كل المنصات</button>
+      <button data-tab="inbox" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium" data-i18n="tab_inbox">💬 صندوق الرسائل والتعليقات</button>
+      <button data-tab="setup" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium" data-i18n="tab_setup">🚀 إعداد الوكيل (Gabster)</button>
+      <button data-tab="accounting" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium" data-i18n="tab_accounting">💰 الحسابات والفواتير</button>
+      <button data-tab="languages" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium" data-i18n="tab_languages">🌍 +114 لغة</button>
+      <button data-tab="tools" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium" data-i18n="tab_tools">🧰 المعرفة والأدوات</button>
+    </nav>
+  </header>
+
+  <main class="no-print max-w-7xl mx-auto px-3 sm:px-5 py-4 space-y-4">
+<!-- Subscription Banner -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+      <div class="space-y-1">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-blue-600 text-white">اشتراك شهري</span>
+          <h2 class="text-sm sm:text-base font-bold">الباقة المميزة — 50 دولار / شهرياً</h2>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)]">الدفع متاح عبر محفظة جيب، بايننس (BEP20)، أو التحويل عبر الواتساب لجميع البنوك والدول.</p>
+      </div>
+      <button id="btn-open-subscribe" type="button" class="shrink-0 bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition cursor-pointer">
+        💳 اشترك الآن (50$ / شهر)
+      </button>
+    </div>
+    <div id="toast" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-50 bg-[var(--foreground)] text-[var(--background)] px-4 py-2 rounded-xl text-xs font-medium shadow-lg max-w-[90vw] text-center"></div>
+
+    <!-- Modal: API Settings -->
+    <div id="modal-api" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl w-full max-w-md p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-bold">ربط نموذج الذكاء الاصطناعي الحقيقي</h2>
+          <button id="btn-close-api" class="text-[var(--muted-foreground)] text-lg leading-none">&times;</button>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)]">يعمل الآن بوضع الذكاء المحلي السريع، ويمكنك ربط مفتاح Gemini أو OpenAI للرد الحقيقي على تعليقات ورسائل كل المنصات بأي لغة.</p>
+        <div class="space-y-3">
+          <select id="api-provider" class="w-full bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-xs">
+            <option value="demo">محلي ذكي (بدون مفتاح API)</option>
+            <option value="gemini">Google Gemini API</option>
+            <option value="openai">OpenAI / متوافق معه</option>
+          </select>
+          <input id="api-key-input" type="password" placeholder="AIza... أو sk-..." class="w-full bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-xs" />
+          <input id="api-model-input" type="text" value="gemini-2.5-flash" class="w-full bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-xs" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2 border-t border-[var(--border)]">
+          <button id="btn-save-api" class="bg-[var(--primary)] text-[var(--primary-foreground)] rounded-lg px-4 py-2 text-xs font-medium">حفظ</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================= TAB 1: ALL SOCIAL PLATFORMS & COMMENTS ========================= -->
+    <section id="tab-socials" class="tab-panel space-y-4">
+      <!-- KPI Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3" id="social-kpis"></div>
+
+      <!-- Focus Notice -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold">مركز الرد الذكي على فيسبوك وتيك توك وجميع منصات التواصل</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+            مخصّص 100% لقراءة رسائل وتعليقات العملاء وحل الأسئلة مباشرة وتحويل التعليقات إلى مبيعات — <strong class="text-[var(--foreground)]">بدون أي تدخل في إعدادات الجوال</strong>.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <button id="btn-reply-all" class="bg-[var(--primary)] text-[var(--primary-foreground)] rounded-lg px-3.5 py-2 text-xs font-medium">⚡ رد ذكي على جميع المعلّقين</button>
+          <button id="btn-sim-incoming" class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-xs font-medium">+ محاكاة تعليق/رسالة جديدة</button>
+        </div>
+      </div>
+
+      <!-- Platforms Grid -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm font-bold">التحكم بكل منصة (الرسائل الخاصة + التعليقات على المنشورات والفيديوهات)</h3>
+          <span class="text-xs text-[var(--muted-foreground)]" id="active-platforms-count"></span>
+        </div>
+        <div id="social-platforms-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5"></div>
+      </div>
+
+      <!-- Live Direct Question Solver + Comment Queue -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+          <h3 class="text-sm font-bold">حلّال الأسئلة والتعليقات المباشر</h3>
+          <p class="text-xs text-[var(--muted-foreground)]">الصق أي سؤال أو تعليق من فيسبوك أو تيك توك أو أي منصة ليولّد الوكيل حلاً فورياً بنفس لغة العميل.</p>
+          <div class="grid grid-cols-2 gap-2">
+            <select id="solver-platform" class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-2 py-2 text-xs"></select>
+            <select id="solver-kind" class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-2 py-2 text-xs">
+              <option value="comment">تعليق عام على منشور/فيديو</option>
+              <option value="dm">رسالة خاصة (DM)</option>
+              <option value="mention">إشارة / منشن</option>
+            </select>
+          </div>
+          <textarea id="solver-input" rows="3" placeholder="مثال: كم سعر الساعة وهل فيه توصيل لعدن وصنعاء؟" class="w-full bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-xs">كم سعر هذا المنتج وهل فيه توصيل سريع؟</textarea>
+          <button id="btn-solve-direct" class="w-full bg-[var(--primary)] text-[var(--primary-foreground)] rounded-lg px-4 py-2 text-xs font-medium">✨ حل السؤال وتجهيز الرد فوراً</button>
+          <div id="solver-output-box" class="hidden p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+            <div class="text-xs font-bold text-[var(--primary)]">الرد الجاهز للنشر/الإرسال:</div>
+            <div id="solver-output-text" class="text-xs whitespace-pre-line"></div>
+            <div class="flex gap-2">
+              <button id="btn-copy-solver" class="bg-[var(--primary)] text-[var(--primary-foreground)] rounded-lg px-3 py-1 text-xs">نسخ الرد</button>
+              <button id="btn-solver-to-kb" class="bg-[var(--card)] border border-[var(--border)] rounded-lg px-3 py-1 text-xs">حفظ في قاعدة المعرفة</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-bold">طابور التعليقات والرسائل الواردة مباشرة</h3>
+            <span class="text-xs text-[var(--muted-foreground)]" id="queue-count-label"></span>
+          </div>
+          <div id="comment-queue" class="space-y-2.5 max-h-[420px] overflow-y-auto"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= TAB 2: UNIFIED INBOX ========================= -->
+    <section id="tab-inbox" class="tab-panel hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5 overflow-x-auto nav-scroll pb-1" id="inbox-channel-filters"></div>
+        <label class="flex items-center gap-2 text-xs bg-[var(--card)] border border-[var(--border)] rounded-lg px-3 py-1.5 shrink-0">
+          <input id="auto-reply-master" type="checkbox" checked class="accent-[var(--primary)]" />
+          <span>الرد التلقائي (24/7)</span>
+        </label>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-4 bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+          <div class="p-3 border-b border-[var(--border)]">
+            <input id="inbox-search" type="text" placeholder="ابحث في رسائل وتعليقات العملاء..." class="w-full bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-1.5 text-xs" />
+          </div>
+          <div id="inbox-list" class="divide-y divide-[var(--border)] max-h-[460px] overflow-y-auto"></div>
+        </div>
+
+        <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-2xl flex flex-col overflow-hidden min-h-[460px]">
+          <div id="inbox-thread-header" class="p-3 sm:p-4 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2"></div>
+          <div id="inbox-thread-messages" class="flex-1 p-3 sm:p-4 space-y-3 overflow-y-auto max-h-[340px]"></div>
+          <div class="p-3 border-t border-[var(--border)] space-y-2">
+            <div class="flex flex-wrap gap-1.5">
+              <button id="btn-ai-suggest" class="text-xs bg-[var(--background)] border border-[var(--border)] rounded-lg px-2.5 py-1 font-medium">✨ اقتراح حل ذكي</button>
+              <button id="btn-ai-translate-reply" class="text-xs bg-[var(--background)] border border-[var(--border)] rounded-lg px-2.5 py-1 font-medium">🌍 ترجمة للغة العميل</button>
+              <button id="btn-learn-reply" class="text-xs bg-[var(--background)] border border-[var(--border)] rounded-lg px-2.5 py-1 font-medium">🧠 حفظ في المعرفة</button>
+              <button id="btn-escalate-ticket" class="text-xs bg-[var(--background)] border border-[var(--border)] rounded-lg px-2.5 py-1 font-medium">🎫 تذكرة فريق</button>
+            </div>
+            <form id="inbox-reply-form" class="flex gap-2">
+              <input id="inbox-reply-input" type="text" placeholder="اكتب ردك هنا أو استخدم الحل الذكي..." class="flex-1 bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-xs min-w-0" />
+              <button type="submit" class="bg-[var(--primary)] text-[var(--primary-foreground)] rounded-lg px-4 py-2 text-xs font-medium shrink-0">إرسال</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= TAB 3: SETUP WIZARD (GABSTER STYLE) ========================= -->
+    <section id="tab-setup" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold">إعداد وكيل الذكاء الاصطناعي (مثل Gabster)</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">اضبط هوية نشاطك، نبرة الرد على التعليقات، ورسائل الخاص خلال دقيقة.</p>
+            </div>
+            <span id="wizard-progress-pill" class="px-2.5 py-1 rounded-full text-xs font-medium bg-[var(--background)] border border-[var(--border)]">الخطوة 1 من 3</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium mb-1">اسم الوكيل</label>
+              <input id="cfg-agent-name" type="text" class="w-full bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium mb-1">اسم النشاط التجاري / الصفحة</label>
+              <input id="cfg-business-name" type="text" class="w-full bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium mb-1">نبرة التواصل</label>
+              <select id="cfg-tone" class="w-full bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-xs">
+                <option value="ودودة ومبيعات">ودودة وتركز على المبيعات</option>
+                <option value="عربية محكية">عربية قريبة (يمنية / خليجية)</option>
+                <option value="رسمية">رسمية ومؤسسية</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium mb-1">توقيع قصير أسفل التعليقات (اختياري)</label>
+              <input id="cfg-comment-sig" type="text" placeholder="مثال: للطلب راسلنا خاص 📩" class="w-full bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-xs" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-medium mb-1">رسالة الترحيب التلقائية</label>
+            <textarea id="cfg-greeting" rows="2" class="w-full bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-xs"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-medium mb-1">كود تضمين ودجت الشات لموقعك (WordPress / Shopify / سلة)</label>
+            <pre id="embed-code-preview" dir="ltr" class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 text-xs overflow-x-auto text-[var(--code-foreground)]"></pre>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="btn-save-agent" class="bg-[var(--primary)] text-[var(--primary-foreground)] rounded-lg px-4 py-2 text-xs font-medium">✅ حفظ وتفعيل الوكيل</button>
+            <button id="btn-copy-embed" class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-xs font-medium">📋 نسخ كود الموقع</button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-2xl flex flex-col overflow-hidden min-h-[420px]">
+          <div class="px-4 py-3 border-b border-[var(--border)] flex items-center justify-between">
+            <h3 class="text-sm font-bold">اختبر الوكيل مباشرة</h3>
+            <button id="btn-clear-sandbox" class="text-xs text-[var(--muted-foreground)]">مسح</button>
+          </div>
+          <div id="sandbox-messages" class="flex-1 p-3 space-y-2.5 overflow-y-auto max-h-[340px]"></div>
+          <form id="sandbox-form" class="p-3 border-t border-[var(--border)] flex gap-2">
+            <input id="sandbox-input" type="text" placeholder="اكتب سؤال عميل بأي لغة..." class="flex-1 bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-xs min-w-0" />
+            <button type="submit" class="bg-[var(--primary)] text-[var(--primary-foreground)] rounded-lg px-4 py-2 text-xs font-medium shrink-0">إرسال</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= TAB 4: ACCOUNTING & INVOICES ========================= -->
+    <section id="tab-accounting" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3" id="acc-kpis"></div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold">دفتر الحسابات والمبيعات من التواصل الاجتماعي</h3>
+            <button id="btn-export-csv" class="text-xs bg-[var(--background)] border border-[var(--border)] rounded-lg px-2.5 py-1">تصدير CSV</button>
+          </div>
+          <form id="ledger-form" class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+            <input id="led-desc" type="text" placeholder="البيان (مثال: بيع من تعليق تيك توك)" required class="sm:col-span-5 bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-xs" />
+            <select id="led-type" class="sm:col-span-3 bg-[var(--background)] border border-[var(--border)] rounded-lg px-2 py-2 text-xs">
+              <option value="income">إيراد (+)</option>
+              <option value="expense">مصروف (-)</option>
+            </select>
+            <input id="led-amount" type="number" step="0.01" min="0.01" placeholder="المبلغ" required class="sm:col-span-2 bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-xs" />
+            <button type="submit" class="sm:col-span-2 bg-[var(--primary)] text-[var(--primary-foreground)] rounded-lg px-3 py-2 text-xs font-medium">إضافة</button>
+          </form>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs">
+              <thead><tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]"><th class="text-start py-2 px-2">التاريخ</th><th class="text-start py-2 px-2">البيان</th><th class="text-start py-2 px-2">النوع</th><th class="text-end py-2 px-2">المبلغ</th><th class="py-2 px-2"></th></tr></thead>
+              <tbody id="ledger-tbody" class="divide-y divide-[var(--border)]"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+            <h3 class="text-sm font-bold">فاتورة ضريبية سريعة</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input id="inv-customer" type="text" value="عميل تيك توك" class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-xs" />
+              <input id="inv-item" type="text" value="طلب منتج" class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-xs" />
+              <input id="inv-price" type="number" value="250" class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-xs" />
+              <input id="inv-tax-rate" type="number" value="15" class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-xs" />
+            </div>
+            <div id="inv-preview" class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs space-y-1"></div>
+            <div class="flex gap-2">
+              <button id="btn-print-invoice" class="flex-1 bg-[var(--primary)] text-[var(--primary-foreground)] rounded-lg px-3 py-2 text-xs font-medium">🖨️ طباعة PDF</button>
+              <button id="btn-record-invoice" class="flex-1 bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-xs font-medium">➕ قيدها كإيراد</button>
+            </div>
+          </div>
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+            <h3 class="text-sm font-bold">حاسبة الخصم ورسوم نقاط البيع</h3>
+            <div class="grid grid-cols-3 gap-2">
+              <input id="calc-base" type="number" value="1000" class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-2 py-1.5 text-xs" />
+              <input id="calc-discount" type="number" value="10" class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-2 py-1.5 text-xs" />
+              <input id="calc-pos" type="number" step="0.1" value="1.5" class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-2 py-1.5 text-xs" />
+            </div>
+            <div id="calc-result" class="text-xs p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] flex flex-wrap justify-between gap-2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= TAB 5: 114 LANGUAGES ========================= -->
+    <section id="tab-languages" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-base font-bold">جميع لغات العالم ولهجاتها</h2>
+            <span id="lang-count-pill" class="px-2.5 py-1 rounded-full text-xs bg-[var(--background)] border border-[var(--border)]"></span>
+          </div>
+          <input id="lang-search" type="text" placeholder="ابحث عن أي لغة..." class="w-full bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-xs" />
+          <div id="languages-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 max-h-[380px] overflow-y-auto p-1"></div>
+        </div>
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+          <h3 class="text-sm font-bold">مختبر الترجمة الفورية لردود المنصات</h3>
+          <select id="trans-target" class="w-full bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-xs"></select>
+          <textarea id="trans-source" rows="3" class="w-full bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-xs">أهلاً بك! السعر شامل التوصيل السريع خلال 48 ساعة. للطلب أرسل اسم المنتج ومدينتك!</textarea>
+          <button id="btn-translate" class="w-full bg-[var(--primary)] text-[var(--primary-foreground)] rounded-lg px-4 py-2 text-xs font-medium">🌍 ترجمة الرد</button>
+          <div id="trans-output" class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs min-h-[70px]"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= TAB 6: KB & TOOLS ========================= -->
+    <section id="tab-tools" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+          <h2 class="text-base font-bold">قاعدة المعرفة (أجب مرة واحدة وسيرد بها في كل المنصات)</h2>
+          <form id="kb-form" class="space-y-2">
+            <input id="kb-q" type="text" placeholder="السؤال أو الكلمة المفتاحية" required class="w-full bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-xs" />
+            <textarea id="kb-a" rows="2" placeholder="الإجابة المعتمدة" required class="w-full bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-xs"></textarea>
+            <button type="submit" class="bg-[var(--primary)] text-[var(--primary-foreground)] rounded-lg px-4 py-1.5 text-xs font-medium">➕ إضافة</button>
+          </form>
+          <div id="kb-list" class="space-y-2 max-h-[300px] overflow-y-auto"></div>
+        </div>
+        <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+          <h3 class="text-sm font-bold">أدوات الرد السريع (واتساب + فيسبوك + تيك توك)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input id="wa-phone" type="text" value="967770000000" class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-xs" />
+            <input id="wa-text" type="text" value="مرحباً، شفت منشوركم وأريد الطلب" class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-xs" />
+          </div>
+          <div id="wa-link-output" dir="ltr" class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs break-all font-mono"></div>
+          <div class="flex flex-wrap gap-2">
+            <button id="btn-copy-wa" class="bg-[var(--primary)] text-[var(--primary-foreground)] rounded-lg px-3 py-1.5 text-xs font-medium">نسخ رابط واتساب</button>
+            <button id="btn-gen-script" class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-1.5 text-xs font-medium">📝 سكريبت رد تعليقات</button>
+          </div>
+          <div id="cs-script-output" class="hidden p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs whitespace-pre-line"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="print-invoice-area" class="hidden p-8 text-black bg-white max-w-xl mx-auto"></div>
+
+  <script>
+    const UI_I18N = {
+      ar: { dir:'rtl', status_online:'14 منصة متصلة', subtitle:'فيسبوك • تيك توك • إنستغرام • واتساب • يوتيوب • X • حل الأسئلة مباشرة بدون المساس بإعدادات الجوال', api_settings:'إعدادات AI', tab_socials:'🔥 الرد على كل المنصات', tab_inbox:'💬 صندوق الرسائل والتعليقات', tab_setup:'🚀 إعداد الوكيل (Gabster)', tab_accounting:'💰 الحسابات والفواتير', tab_languages:'🌍 +114 لغة', tab_tools:'🧰 المعرفة والأدوات' },
+      en: { dir:'ltr', status_online:'14 Platforms Live', subtitle:'Facebook • TikTok • Instagram • WhatsApp • YouTube • X • Direct Replies Only (Zero System Changes)', api_settings:'AI Settings', tab_socials:'🔥 All Social Replies', tab_inbox:'💬 Unified Inbox', tab_setup:'🚀 Setup (Gabster)', tab_accounting:'💰 Accounting', tab_languages:'🌍 114+ Languages', tab_tools:'🧰 KB & Tools' },
+      fr: { dir:'ltr', status_online:'14 Plateformes', subtitle:'Facebook • TikTok • Instagram • WhatsApp • Réponses directes sans toucher aux réglages', api_settings:'IA', tab_socials:'🔥 Réseaux', tab_inbox:'💬 Boîte', tab_setup:'🚀 Config', tab_accounting:'💰 Compta', tab_languages:'🌍 Langues', tab_tools:'🧰 Outils' },
+      tr: { dir:'ltr', status_online:'14 Platform', subtitle:'Facebook • TikTok • Instagram • WhatsApp • Doğrudan yorum ve mesaj yanıtı', api_settings:'YZ', tab_socials:'🔥 Tüm Platformlar', tab_inbox:'💬 Gelen Kutusu', tab_setup:'🚀 Kurulum', tab_accounting:'💰 Muhasebe', tab_languages:'🌍 Diller', tab_tools:'🧰 Araçlar' },
+      ur: { dir:'rtl', status_online:'14 پلیٹ فارمز', subtitle:'فیس بک • ٹک ٹاک • انسٹاگرام • واٹس ایپ • براہِ راست جوابات', api_settings:'AI', tab_socials:'🔥 تمام سوشل میڈیا', tab_inbox:'💬 ان باکس', tab_setup:'🚀 سیٹ اپ', tab_accounting:'💰 اکاؤنٹنگ', tab_languages:'🌍 زبانیں', tab_tools:'🧰 ٹولز' }
+    };
+
+    const PLATFORMS = [
+      { id:'facebook', name:'فيسبوك (الصفحة والتعليقات)', icon:'📘', modes:'تعليقات المنشورات + الرد التلقائي', enabled:true, autoComments:true },
+      { id:'messenger', name:'فيسبوك ماسنجر', icon:'💙', modes:'رسائل خاصة مباشرة 24/7', enabled:true, autoComments:false },
+      { id:'tiktok', name:'تيك توك (TikTok)', icon:'🎵', modes:'تعليقات الفيديوهات + الخاص', enabled:true, autoComments:true },
+      { id:'instagram', name:'إنستغرام (Instagram)', icon:'📸', modes:'تعليقات الريلز/المنشورات + DM', enabled:true, autoComments:true },
+      { id:'whatsapp', name:'واتساب والأعمال', icon:'💬', modes:'محادثات + استفسارات سريعة', enabled:true, autoComments:false },
+      { id:'youtube', name:'يوتيوب ويوتيوب ستوديو', icon:'▶️', modes:'تعليقات الفيديوهات والردود', enabled:true, autoComments:true },
+      { id:'x', name:'إكس / تويتر (X)', icon:'✖️', modes:'الردود + الإشارات + الخاص', enabled:true, autoComments:true },
+      { id:'snapchat', name:'سناب شات', icon:'👻', modes:'الرد على الرسائل المباشرة', enabled:true, autoComments:false },
+      { id:'telegram', name:'تيليجرام', icon:'✈️', modes:'المجموعات + القنوات + الخاص', enabled:true, autoComments:true },
+      { id:'threads', name:'ثريدز (Threads)', icon:'🧵', modes:'التعليقات والنقاشات', enabled:true, autoComments:true },
+      { id:'linkedin', name:'لينكدإن (LinkedIn)', icon:'💼', modes:'تعليقات الأعمال والرسائل', enabled:true, autoComments:true },
+      { id:'reddit', name:'ريديت (Reddit)', icon:'🤖', modes:'الرد على تعليقات المواضيع', enabled:false, autoComments:true },
+      { id:'discord', name:'ديسكورد (Discord)', icon:'🎮', modes:'السيرفرات والرسائل', enabled:false, autoComments:true },
+      { id:'pinterest', name:'بنترست (Pinterest)', icon:'📌', modes:'تعليقات الـ Pins', enabled:false, autoComments:true },
+    ];
+
+    const WORLD_LANGUAGES = [
+      ['ar','العربية (الفصحى)','Arabic','rtl'],['ar-YE','العربية (اليمنية)','Yemeni','rtl'],['ar-SA','العربية (الخليجية)','Gulf','rtl'],['ar-EG','العربية (المصرية)','Egyptian','rtl'],['ar-LB','العربية (الشامية)','Levantine','rtl'],['ar-MA','العربية (المغاربية)','Maghrebi','rtl'],
+      ['en','English','الإنجليزية','ltr'],['fr','Français','الفرنسية','ltr'],['es','Español','الإسبانية','ltr'],['de','Deutsch','الألمانية','ltr'],['tr','Türkçe','التركية','ltr'],['ur','اردو','الأردية','rtl'],['fa','فارسی','الفارسية','rtl'],['hi','हिन्दी','الهندية','ltr'],
+      ['zh','中文 (简体)','الصينية','ltr'],['zh-TW','中文 (繁體)','الصينية التقليدية','ltr'],['ja','日本語','اليابانية','ltr'],['ko','한국어','الكورية','ltr'],['ru','Русский','الروسية','ltr'],['pt','Português','البرتغالية','ltr'],['it','Italiano','الإيطالية','ltr'],['nl','Nederlands','الهولندية','ltr'],
+      ['id','Bahasa Indonesia','الإندونيسية','ltr'],['ms','Bahasa Melayu','الماليزية','ltr'],['bn','বাংলা','البنغالية','ltr'],['sw','Kiswahili','السواحيلية','ltr'],['so','Soomaali','الصومالية','ltr'],['am','አማርኛ','الأمهرية','ltr'],['ti','ትግርኛ','التغرينية','ltr'],['om','Oromoo','الأورومية','ltr'],
+      ['ha','Hausa','الهوسا','ltr'],['yo','Yorùbá','اليوروبا','ltr'],['ig','Igbo','الإيغبو','ltr'],['zu','isiZulu','الزولو','ltr'],['af','Afrikaans','الأفريكانية','ltr'],['pl','Polski','البولندية','ltr'],['uk','Українська','الأوكرانية','ltr'],['cs','Čeština','التشيكية','ltr'],
+      ['sk','Slovenčina','السلوفاكية','ltr'],['hu','Magyar','المجرية','ltr'],['ro','Română','الرومانية','ltr'],['bg','Български','البلغارية','ltr'],['el','Ελληνικά','اليونانية','ltr'],['sv','Svenska','السويدية','ltr'],['no','Norsk','النرويجية','ltr'],['da','Dansk','الدنماركية','ltr'],
+      ['fi','Suomi','الفنلندية','ltr'],['is','Íslenska','الأيسلندية','ltr'],['ga','Gaeilge','الأيرلندية','ltr'],['cy','Cymraeg','الويلزية','ltr'],['ca','Català','الكتالونية','ltr'],['eu','Euskara','الباسكية','ltr'],['gl','Galego','الجليقية','ltr'],['hr','Hrvatski','الكرواتية','ltr'],
+      ['sr','Српски','الصربية','ltr'],['bs','Bosanski','البوسنية','ltr'],['sl','Slovenščina','السلوفينية','ltr'],['mk','Македонски','المقدونية','ltr'],['sq','Shqip','الألبانية','ltr'],['et','Eesti','الإستونية','ltr'],['lv','Latviešu','اللاتفية','ltr'],['lt','Lietuvių','الليتوانية','ltr'],
+      ['be','Беларуская','البيلاروسية','ltr'],['ka','ქართული','الجورجية','ltr'],['hy','Հայերեն','الأرمنية','ltr'],['az','Azərbaycan','الأذربيجانية','ltr'],['kk','Қазақ','الكازاخية','ltr'],['uz','Oʻzbek','الأوزبكية','ltr'],['ky','Кыргызча','القيرغيزية','ltr'],['tg','Тоҷикӣ','الطاجيكية','ltr'],
+      ['tk','Türkmençe','التركمانية','ltr'],['ps','پښتو','البشتو','rtl'],['ku','کوردی','الكردية','rtl'],['sd','سنڌي','السندية','rtl'],['pa','ਪੰਜਾਬੀ','البنجابية','ltr'],['gu','ગુજરાતી','الغوجاراتية','ltr'],['mr','मराठी','الماراثية','ltr'],['ta','தமிழ்','التاميلية','ltr'],
+      ['te','తెలుగు','التيلوغوية','ltr'],['kn','ಕನ್ನಡ','الكانادا','ltr'],['ml','മലയാളം','المالايالامية','ltr'],['si','සිංහල','السنهالية','ltr'],['ne','नेपाली','النيبالية','ltr'],['my','မြန်မာ','البورمية','ltr'],['th','ไทย','التايلاندية','ltr'],['lo','ລາວ','اللاوية','ltr'],
+      ['km','ខ្មែរ','الخميرية','ltr'],['vi','Tiếng Việt','الفيتنامية','ltr'],['tl','Tagalog','الفلبينية','ltr'],['jv','Basa Jawa','الجاوية','ltr'],['su','Basa Sunda','السوندانية','ltr'],['mn','Монгол','المنغولية','ltr'],['bo','བོད་སྐད','التبتية','ltr'],['ug','ئۇيغۇرچە','الأويغورية','rtl'],
+      ['he','עברית','العبرية','rtl'],['yi','ייִדיש','اليديشية','rtl'],['mt','Malti','المالطية','ltr'],['lb','Lëtzebuergesch','اللوكسمبورغية','ltr'],['eo','Esperanto','الإسبرانتو','ltr'],['la','Latina','اللاتينية','ltr'],['ht','Kreyòl','الكريولية','ltr'],['mg','Malagasy','الملاغاشية','ltr'],
+      ['rw','Kinyarwanda','الكينيارواندا','ltr'],['sn','ChiShona','الشونا','ltr'],['xh','isiXhosa','الخوسا','ltr'],['st','Sesotho','السيسوتو','ltr'],['tn','Setswana','التسوانا','ltr'],['wo','Wolof','الولوف','ltr'],['mi','Te Reo Māori','الماورية','ltr'],['sm','Gagana Samoa','الساموية','ltr'],
+      ['fj','Vosa Vakaviti','الفيجية','ltr'],['haw','ʻŌlelo Hawaiʻi','الهاوائية','ltr'],['qu','Runasimi','الكيتشوا','ltr'],['gn','Avañeʼẽ','الغوارانية','ltr']
+    ];
+
+    const DEFAULT_STATE = {
+      activeTab: 'socials',
+      apiProvider: 'demo', apiKey: '', apiModel: 'gemini-2.5-flash',
+      agent: {
+        name: 'وكيل النخبة الذكي',
+        business: 'متجر النخبة',
+        tone: 'ودودة ومبيعات',
+        commentSig: 'للطلب أرسلنا تفاصيلك في الخاص 📩',
+        greeting: 'أهلاً بك! أنا وكيلك الذكي للرد المباشر على تعليقات ورسائل فيسبوك وتيك توك وكل المنصات. كيف أقدر أساعدك اليوم؟'
+      },
+      platforms: PLATFORMS,
+      commentQueue: [
+        { id:'q1', platform:'facebook', kind:'comment', sender:'محمد سالم', text:'كم السعر وهل فيه توصيل لعدن وصنعاء؟', reply:'', status:'pending', time:'12:55' },
+        { id:'q2', platform:'tiktok', kind:'comment', sender:'نورة الحربي', text:'وين رابط الطلب؟ أبغى قطعة باللون الأسود!', reply:'', status:'pending', time:'12:52' },
+        { id:'q3', platform:'instagram', kind:'dm', sender:'Sarah K.', text:'Hi! Do you accept Visa and offer warranty?', reply:'', status:'pending', time:'12:48' },
+        { id:'q4', platform:'youtube', kind:'comment', sender:'أحمد يحيى', text:'شرح ممتاز، كم مدة الضمان؟', reply:'أهلاً أحمد! الضمان رسمي لمدة سنتين مع استبدال خلال 14 يوماً. للطلب أرسلنا التفاصيل في الخاص 📩', status:'replied', time:'12:40' },
+        { id:'q5', platform:'messenger', kind:'dm', sender:'خالد عبده', text:'أريد أطلب 3 حبات، هل فيه خصم جملة؟', reply:'', status:'pending', time:'12:35' },
+        { id:'q6', platform:'x', kind:'mention', sender:'Ali Omar', text:'@store متى أوقات عملكم؟', reply:'', status:'pending', time:'12:30' },
+      ],
+      conversations: [
+        { id:'c1', channel:'facebook', name:'أحمد علي', kind:'تعليق فيسبوك', lang:'ar', sentiment:'positive', status:'ai', preview:'كم سعر هذا العرض؟', messages:[{role:'customer',text:'كم سعر هذا العرض وهل فيه توصيل؟',time:'12:50'},{role:'ai',text:'أهلاً أحمد! التوصيل متاح خلال 24–72 ساعة مع الدفع عند الاستلام. أرسلنا لك السعر في الخاص 📩',time:'12:50'}] },
+        { id:'c2', channel:'tiktok', name:'سارة خالد', kind:'تعليق تيك توك', lang:'ar', sentiment:'positive', status:'ai', preview:'كيف أطلب من الفيديو؟', messages:[{role:'customer',text:'الفيديو روعة! كيف أطلب المنتج لو سمحت؟',time:'12:44'},{role:'ai',text:'أهلاً سارة! للطلب فوراً أرسلي اسم المنتج + المدينة على الخاص وسنجهزه لك مباشرة ✨',time:'12:44'}] },
+        { id:'c3', channel:'instagram', name:'Emma W.', kind:'رسالة DM', lang:'en', sentiment:'neutral', status:'ai', preview:'Do you ship internationally?', messages:[{role:'customer',text:'Hi! Do you ship internationally to Europe?',time:'12:30'},{role:'ai',text:'Hi Emma! Yes, DHL international shipping takes 5–7 business days. Let me know what item you need!',time:'12:30'}] },
+        { id:'c4', channel:'messenger', name:'يوسف ناصر', kind:'ماسنجر', lang:'ar', sentiment:'angry', status:'escalated', preview:'الطلب تأخر يومين!', messages:[{role:'customer',text:'الطلب #409 تأخر يومين!',time:'12:15'},{role:'ai',text:'نعتذر لك جداً أستاذ يوسف! تم فتح تذكرة عاجلة لمتابعة طلبك فوراً.',time:'12:15'}] },
+        { id:'c5', channel:'youtube', name:'Mustafa T.', kind:'تعليق يوتيوب', lang:'tr', sentiment:'positive', status:'ai', preview:'Garanti süresi nedir?', messages:[{role:'customer',text:'Merhaba, ürünün garanti süresi nedir?',time:'11:55'},{role:'ai',text:'Merhaba Mustafa! Tüm ürünlerimiz 2 yıl resmi garanti kapsamındadır.',time:'11:55'}] },
+      ],
+      selectedConvId:'c1', inboxFilter:'all',
+      ledger: [
+        { id:1, date:'2026-12-28', desc:'مبيعات من تعليق تيك توك', type:'income', amount:350 },
+        { id:2, date:'2026-12-28', desc:'طلب عبر صفحة فيسبوك', type:'income', amount:620 },
+        { id:3, date:'2026-12-27', desc:'حملة ترويج منشورات', type:'expense', amount:150 },
+      ],
+      kb: [
+        { id:1, q:'السعر والتكلفة', a:'أرسل اسم المنتج الذي يعجبك وسأعطيك السعر النهائي وأقوى عرض متاح فوراً! يوجد خصم للجملة.' },
+        { id:2, q:'الشحن والتوصيل', a:'توصيل سريع خلال 24 ساعة داخل المدينة و2–4 أيام لباقي المناطق مع الدفع عند الاستلام.' },
+        { id:3, q:'الطلب والحجز', a:'لإتمام الطلب فوراً أرسل: اسم المنتج + المدينة + رقم الجوال.' },
+        { id:4, q:'الضمان والاسترجاع', a:'ضمان رسمي لمدة سنتين واستبدال أو استرجاع مجاني خلال 14 يوماً.' },
+      ]
+    };
+
+    let state = loadState();
+    function loadState() {
+      try {
+        const raw = localStorage.getItem('wakeel_social_v2');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return { ...DEFAULT_STATE, ...parsed, platforms: parsed.platforms || PLATFORMS };
+        }
+      } catch(e) {}
+      return structuredClone(DEFAULT_STATE);
+    }
+    function saveState() { try { localStorage.setItem('wakeel_social_v2', JSON.stringify(state)); } catch(e) {} }
+    function escapeHtml(s) { return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+    function nowTime() { const d=new Date(); return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); }
+    function showToast(msg) { const el=document.getElementById('toast'); el.textContent=msg; el.classList.remove('hidden'); clearTimeout(showToast._t); showToast._t=setTimeout(()=>el.classList.add('hidden'), 2800); }
+    function getPlatform(id) { return state.platforms.find(p => p.id === id) || state.platforms[0]; }
+
+    async function solveQuestionAI(userText, platformName = 'التواصل الاجتماعي', kind = 'comment', targetLang = null) {
+      const kbContext = state.kb.map(k => `- ${k.q}: ${k.a}`).join('\n');
+      const system = `You are "${state.agent.name}" for "${state.agent.business}". Tone: ${state.agent.tone}. Context: ${kind === 'comment' ? 'PUBLIC COMMENT on ' + platformName + ' (keep concise & invite DM if needed)' : 'DIRECT MESSAGE on ' + platformName}. Always detect customer language and reply in that exact language. Knowledge:\n${kbContext}`;
+      if (state.apiProvider !== 'demo' && state.apiKey.trim()) {
+        try {
+          if (state.apiProvider === 'gemini') {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(state.apiModel || 'gemini-2.5-flash')}:generateContent?key=${encodeURIComponent(state.apiKey.trim())}`;
+            const res = await fetch(url, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ system_instruction:{parts:[{text:system}]}, contents:[{role:'user',parts:[{text: targetLang ? `Translate/reply in ${targetLang}: ${userText}` : userText}]}] }) });
+            const txt = (await res.json())?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (txt) return txt.trim() + (kind === 'comment' && state.agent.commentSig ? ' ' + state.agent.commentSig : '');
+          } else {
+            const res = await fetch('https://api.openai.com/v1/chat/completions', { method:'POST', headers:{'Content-Type':'application/json', Authorization:`Bearer ${state.apiKey.trim()}`}, body: JSON.stringify({ model:state.apiModel || 'gpt-4o-mini', messages:[{role:'system',content:system},{role:'user',content: targetLang ? `Reply in ${targetLang}: ${userText}` : userText}] }) });
+            const txt = (await res.json())?.choices?.[0]?.message?.content;
+            if (txt) return txt.trim() + (kind === 'comment' && state.agent.commentSig ? ' ' + state.agent.commentSig : '');
+          }
+        } catch(e) { showToast('تعذّر الوصول لـ API الخارجي — تم الحل محلياً'); }
+      }
+
+      const t = userText.toLowerCase();
+      const isEng = /[a-z]{3,}/.test(t) && !/[\u0600-\u06FF]/.test(userText);
+      const isTr = /(merhaba|garanti|fiyat|kargo)/i.test(t);
+      const sig = kind === 'comment' && state.agent.commentSig ? ' ' + state.agent.commentSig : '';
+      if (isTr) return `Merhaba! Tüm ürünlerimiz 2 yıl garantilidir ve hızlı kargo ile gönderilir. Detaylar için DM atabilirsiniz!`;
+      if (isEng) {
+        if (/(visa|pay|warranty|ship)/.test(t)) return `Hi! Yes, we accept Visa/cards & cash on delivery, offer a 2-year warranty, and ship fast. DM us your order anytime!`;
+        return `Hello! I'm ${state.agent.name} from ${state.agent.business}. Got your message on ${platformName} — happy to help right away!`;
+      }
+      if (/(سعر|بكم|كم|عرض|جملة|خصم)/.test(userText)) return `أهلاً بك! يتوفر السعر النهائي مع خصم خاص للكميات والجملة. أرسل اسم المنتج أو الكمية لنعطيك العرض فوراً!${sig}`;
+      if (/(شحن|توصيل|عدن|صنعاء|يوصل|مدينة)/.test(userText)) return `نعم يتوفر توصيل سريع خلال 24 ساعة داخل المدينة و2–4 أيام لباقي المدن مع الدفع عند الاستلام.${sig}`;
+      if (/(أطلب|طلب|حبة|حبات|رابط|أبغى|اشتري)/.test(userText)) return `يسعدنا خدمتك! لإتمام الطلب مباشرة أرسل لنا: اسم المنتج + المدينة + رقم الجوال.${sig}`;
+      if (/(ضمان|استرجاع|استبدال)/.test(userText)) return state.kb[3].a + sig;
+      if (/(وقت|أوقات|دوام|مفتوح)/.test(userText)) return `نحن متواجدون 24/7 للرد على استفساراتكم على ${platformName} وجميع المنصات!${sig}`;
+      for (const k of state.kb) { if (k.q.split(/\s+/).some(w => w.length > 2 && userText.includes(w))) return k.a + sig; }
+      return `أهلاً بك في ${state.agent.business}! شكراً لتواصلك عبر ${platformName}. وصلنا سؤالك وسنخدمك فوراً — أرسل تفاصيل طلبك لنعطيك الحل مباشرة.${sig}`;
+    }
+
+    // Tabs & Language
+    function switchTab(id) {
+      state.activeTab = id; saveState();
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`tab-${id}`)?.classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        const a = b.dataset.tab === id;
+        b.className = 'tab-btn px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap ' + (a ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)] hover:bg-[var(--background)]');
+      });
+    }
+    function applyUiLang(code) {
+      const d = UI_I18N[code] || UI_I18N.ar;
+      document.documentElement.dir = d.dir; document.documentElement.lang = code;
+      document.querySelectorAll('[data-i18n]').forEach(el => { if (d[el.dataset.i18n]) el.textContent = d[el.dataset.i18n]; });
+    }
+
+    // Render Social Hub
+    function renderSocials() {
+      const enabled = state.platforms.filter(p => p.enabled).length;
+      const pending = state.commentQueue.filter(q => q.status === 'pending').length;
+      const replied = state.commentQueue.filter(q => q.status === 'replied').length;
+      document.getElementById('active-platforms-count').textContent = `${enabled} من ${state.platforms.length} مفعّلة`;
+      document.getElementById('queue-count-label').textContent = `${pending} بانتظار الرد • ${replied} تم الرد`;
+
+      document.getElementById('social-kpis').innerHTML = [
+        ['المنصات المفعّلة', `${enabled} / ${state.platforms.length}`, 'text-[var(--foreground)]'],
+        ['تعليقات ورسائل معلّقة', String(pending), pending ? 'text-[var(--warning)]' : 'text-[var(--success)]'],
+        ['تم حلها والرد عليها', String(replied), 'text-[var(--success)]'],
+        ['تدخل في إعدادات الجوال', '0 (محظور)', 'text-[var(--primary)]'],
+      ].map(([l,v,c]) => `<div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5"><div class="text-xs text-[var(--muted-foreground)]">${l}</div><div class="text-base sm:text-lg font-bold mt-1 font-mono ${c}">${v}</div></div>`).join('');
+
+      document.getElementById('social-platforms-grid').innerHTML = state.platforms.map(p => `
+        <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] flex flex-col justify-between gap-2">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs font-bold truncate">${p.icon} ${escapeHtml(p.name)}</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${escapeHtml(p.modes)}</div>
+            </div>
+            <button data-plat-toggle="${p.id}" class="shrink-0 px-2.5 py-1 rounded-lg text-xs font-medium border ${p.enabled ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--card)] border-[var(--border)]'}">${p.enabled ? 'مفعّل' : 'متوقف'}</button>
+          </div>
+          <label class="flex items-center gap-1.5 text-xs text-[var(--muted-foreground)]">
+            <input type="checkbox" data-plat-comments="${p.id}" ${p.autoComments ? 'checked' : ''} class="accent-[var(--primary)]" />
+            <span>رد تلقائي على التعليقات</span>
+          </label>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('[data-plat-toggle]').forEach(b => b.addEventListener('click', () => {
+        const p = getPlatform(b.dataset.platToggle); p.enabled = !p.enabled; saveState(); renderSocials();
+        showToast(p.enabled ? `تم تفعيل الرد على ${p.name}` : `تم إيقاف ${p.name}`);
+      }));
+      document.querySelectorAll('[data-plat-comments]').forEach(chk => chk.addEventListener('change', () => {
+        const p = getPlatform(chk.dataset.platComments); p.autoComments = chk.checked; saveState();
+      }));
+
+      const sp = document.getElementById('solver-platform');
+      if (!sp.options.length) {
+        sp.innerHTML = state.platforms.map(p => `<option value="${p.id}">${p.icon} ${escapeHtml(p.name)}</option>`).join('');
+      }
+
+      const kindLabel = { comment:'تعليق', dm:'رسالة خاصة', mention:'إشارة' };
+      document.getElementById('comment-queue').innerHTML = state.commentQueue.map(item => {
+        const p = getPlatform(item.platform);
+        return `<div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-bold">${p.icon} ${escapeHtml(item.sender)} <span class="font-normal text-[var(--muted-foreground)]">(${escapeHtml(p.name)} • ${kindLabel[item.kind]})</span></span>
+            <span class="${item.status === 'replied' ? 'text-[var(--success)]' : 'text-[var(--warning)]'}">${item.status === 'replied' ? '✓ تم الرد' : '⏳ معلّق'} • ${item.time}</span>
+          </div>
+          <div class="text-xs">${escapeHtml(item.text)}</div>
+          ${item.reply ? `<div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)]"><strong class="text-[var(--primary)]">رد الوكيل:</strong> ${escapeHtml(item.reply)}</div>` : ''}
+          <div class="flex flex-wrap gap-1.5">
+            <button data-q-solve="${item.id}" class="bg-[var(--primary)] text-[var(--primary-foreground)] rounded-lg px-2.5 py-1 text-xs font-medium">${item.status === 'replied' ? 'إعادة توليد الرد' : '⚡ حل ورد الآن'}</button>
+            ${item.reply ? `<button data-q-copy="${item.id}" class="bg-[var(--card)] border border-[var(--border)] rounded-lg px-2.5 py-1 text-xs">نسخ الرد</button>` : ''}
+          </div>
+        </div>`;
+      }).join('');
+
+      document.querySelectorAll('[data-q-solve]').forEach(btn => btn.addEventListener('click', async () => {
+        const item = state.commentQueue.find(x => x.id === btn.dataset.qSolve);
+        if (!item) return;
+        const p = getPlatform(item.platform);
+        item.reply = await solveQuestionAI(item.text, p.name, item.kind);
+        item.status = 'replied';
+        saveState(); renderSocials(); showToast(`تم حل السؤال والرد على ${item.sender} (${p.icon})`);
+      }));
+      document.querySelectorAll('[data-q-copy]').forEach(btn => btn.addEventListener('click', () => {
+        const item = state.commentQueue.find(x => x.id === btn.dataset.qCopy);
+        if (item?.reply) { navigator.clipboard?.writeText(item.reply); showToast('تم نسخ الرد ✓'); }
+      }));
+    }
+
+    // Inbox
+    function renderInbox() {
+      const filters = [['all','الكل'],['facebook','📘 فيسبوك'],['messenger','💙 ماسنجر'],['tiktok','🎵 تيك توك'],['instagram','📸 إنستغرام'],['youtube','▶️ يوتيوب'],['whatsapp','💬 واتساب'],['x','✖️ X']];
+      document.getElementById('inbox-channel-filters').innerHTML = filters.map(([id,lbl]) =>
+        `<button data-ch="${id}" class="ch-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium border whitespace-nowrap ${state.inboxFilter === id ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--card)] border-[var(--border)] text-[var(--muted-foreground)]'}">${lbl}</button>`
+      ).join('');
+      document.querySelectorAll('.ch-filter-btn').forEach(b => b.addEventListener('click', () => { state.inboxFilter = b.dataset.ch; renderInbox(); }));
+
+      const q = document.getElementById('inbox-search').value.trim().toLowerCase();
+      const filtered = state.conversations.filter(c => (state.inboxFilter === 'all' || c.channel === state.inboxFilter) && (!q || c.name.toLowerCase().includes(q) || c.preview.toLowerCase().includes(q)));
+      document.getElementById('inbox-list').innerHTML = filtered.map(c => {
+        const p = getPlatform(c.channel);
+        return `<button data-cid="${c.id}" class="conv-item w-full text-start p-3 ${c.id === state.selectedConvId ? 'bg-[var(--background)]' : 'hover:bg-[var(--background)]/50'}">
+          <div class="flex justify-between gap-2 text-xs font-bold"><span class="truncate">${p.icon} ${escapeHtml(c.name)}</span><span class="text-[var(--muted-foreground)] shrink-0">${c.lang.toUpperCase()}</span></div>
+          <div class="text-xs text-[var(--muted-foreground)] truncate mt-1">${escapeHtml(c.preview)}</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${escapeHtml(c.kind || p.name)}</div>
+        </button>`;
+      }).join('') || `<div class="p-4 text-xs text-center text-[var(--muted-foreground)]">لا توجد محادثات</div>`;
+      document.querySelectorAll('.conv-item').forEach(b => b.addEventListener('click', () => { state.selectedConvId = b.dataset.cid; renderInbox(); }));
+
+      const c = state.conversations.find(x => x.id === state.selectedConvId) || filtered[0];
+      if (!c) return;
+      const p = getPlatform(c.channel);
+      document.getElementById('inbox-thread-header').innerHTML = `<div><div class="text-sm font-bold">${p.icon} ${escapeHtml(c.name)}</div><div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(c.kind || p.name)} • لغة العميل: ${c.lang.toUpperCase()}</div></div><span class="px-2.5 py-1 rounded-full text-xs bg-[var(--background)] border border-[var(--border)]">${c.status === 'escalated' ? '🎫 تذكرة فريق' : '🤖 رد AI مباشر'}</span>`;
+      document.getElementById('inbox-thread-messages').innerHTML = c.messages.map(m => `<div class="flex ${m.role === 'customer' ? 'justify-start' : 'justify-end'}"><div class="max-w-[82%] rounded-2xl px-3 py-2 text-xs ${m.role === 'customer' ? 'bg-[var(--background)] border border-[var(--border)]' : 'bg-[var(--primary)] text-[var(--primary-foreground)]'}">${escapeHtml(m.text)}<div class="text-xs opacity-70 mt-1 text-end">${m.time}</div></div></div>`).join('');
+    }
+
+    // Setup
+    function renderSetup() {
+      document.getElementById('cfg-agent-name').value = state.agent.name;
+      document.getElementById('cfg-business-name').value = state.agent.business;
+      document.getElementById('cfg-tone').value = state.agent.tone;
+      document.getElementById('cfg-comment-sig').value = state.agent.commentSig || '';
+      document.getElementById('cfg-greeting').value = state.agent.greeting;
+      const slug = (state.agent.business || 'wakeel').toLowerCase().replace(/[^a-z0-9]/g,'') || 'wakeel';
+      document.getElementById('embed-code-preview').textContent = `<script src="https://cdn.wakeel-ai.local/widget/loader.js?agent=${slug}&lang=auto" async><\/script>`;
+    }
+    function addSandboxMsg(role, text) {
+      const box = document.getElementById('sandbox-messages');
+      const div = document.createElement('div');
+      div.className = `flex ${role === 'user' ? 'justify-start' : 'justify-end'}`;
+      div.innerHTML = `<div class="max-w-[85%] rounded-2xl px-3 py-2 text-xs whitespace-pre-line ${role === 'user' ? 'bg-[var(--background)] border border-[var(--border)]' : 'bg-[var(--primary)] text-[var(--primary-foreground)]'}">${escapeHtml(text)}</div>`;
+      box.appendChild(div); box.scrollTop = box.scrollHeight;
+    }
+
+    // Accounting
+    function renderAccounting() {
+      const inc = state.ledger.filter(x => x.type === 'income').reduce((a,b)=>a+Number(b.amount),0);
+      const exp = state.ledger.filter(x => x.type === 'expense').reduce((a,b)=>a+Number(b.amount),0);
+      document.getElementById('acc-kpis').innerHTML = [['الإيرادات', inc.toLocaleString(),'text-[var(--success)]'],['المصروفات', exp.toLocaleString(),'text-[var(--error)]'],['صافي الربح', (inc-exp).toLocaleString(),'text-[var(--foreground)]'],['الضريبة (15%)', (inc*0.15).toFixed(2),'text-[var(--muted-foreground)]']]
+        .map(([l,v,c]) => `<div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5"><div class="text-xs text-[var(--muted-foreground)]">${l}</div><div class="text-base sm:text-lg font-bold mt-1 font-mono ${c}">${v}</div></div>`).join('');
+      document.getElementById('ledger-tbody').innerHTML = state.ledger.map(r => `<tr><td class="py-2 px-2 font-mono text-[var(--muted-foreground)]">${r.date}</td><td class="py-2 px-2">${escapeHtml(r.desc)}</td><td class="py-2 px-2 ${r.type==='income'?'text-[var(--success)]':'text-[var(--error)]'}">${r.type==='income'?'إيراد':'مصروف'}</td><td class="py-2 px-2 text-end font-mono">${r.amount}</td><td class="py-2 px-2 text-end"><button data-del-led="${r.id}" class="text-[var(--muted-foreground)]">&times;</button></td></tr>`).join('');
+      document.querySelectorAll('[data-del-led]').forEach(b => b.addEventListener('click', () => { state.ledger = state.ledger.filter(x => x.id !== Number(b.dataset.delLed)); saveState(); renderAccounting(); }));
+      updateInvoicePreview(); updateCalc();
+    }
+    function updateInvoicePreview() {
+      const cust = document.getElementById('inv-customer').value || 'عميل';
+      const item = document.getElementById('inv-item').value || 'طلب';
+      const price = Math.max(0, Number(document.getElementById('inv-price').value) || 0);
+      const rate = Math.max(0, Number(document.getElementById('inv-tax-rate').value) || 0);
+      const tax = +(price * rate / 100).toFixed(2), total = +(price + tax).toFixed(2);
+      document.getElementById('inv-preview').innerHTML = `<div class="flex justify-between"><strong>${escapeHtml(cust)}</strong><span>${escapeHtml(item)}</span></div><div class="flex justify-between"><span>الضريبة (${rate}%)</span><span class="font-mono">${tax}</span></div><div class="flex justify-between font-bold border-t border-[var(--border)] pt-1"><span>الإجمالي</span><span class="font-mono">${total}</span></div>`;
+      document.getElementById('print-invoice-area').innerHTML = `<div dir="rtl" style="font-family:sans-serif"><h1>فاتورة ضريبية مبسطة</h1><p>${escapeHtml(state.agent.business)} — ${new Date().toLocaleDateString('ar')}</p><p>العميل: <strong>${escapeHtml(cust)}</strong></p><p>${escapeHtml(item)}: ${price} + ضريبة ${tax} = <strong>${total}</strong></p></div>`;
+      return { cust, item, total };
+    }
+    function updateCalc() {
+      const b=Number(document.getElementById('calc-base').value)||0, d=Number(document.getElementById('calc-discount').value)||0, p=Number(document.getElementById('calc-pos').value)||0;
+      const ad=b*(1-d/100), fee=ad*(p/100);
+      document.getElementById('calc-result').innerHTML = `<span>بعد الخصم: <strong class="font-mono">${ad.toFixed(2)}</strong></span><span>رسوم: <strong class="font-mono">${fee.toFixed(2)}</strong></span><span>الصافي: <strong class="font-mono text-[var(--success)]">${(ad-fee).toFixed(2)}</strong></span>`;
+    }
+
+    // Languages & Tools
+    function renderLanguages() {
+      document.getElementById('lang-count-pill').textContent = `${WORLD_LANGUAGES.length} لغة ولهجة`;
+      const q = document.getElementById('lang-search').value.trim().toLowerCase();
+      document.getElementById('languages-grid').innerHTML = WORLD_LANGUAGES.filter(([c,n,e]) => !q || c.toLowerCase().includes(q) || n.toLowerCase().includes(q) || e.toLowerCase().includes(q))
+        .map(([c,n,e,d]) => `<button data-pick-lang="${escapeHtml(n)}" class="pick-lang-btn text-start p-2 rounded-xl border border-[var(--border)] bg-[var(--background)]"><div class="text-xs font-bold truncate">${escapeHtml(n)}</div><div class="text-xs text-[var(--muted-foreground)] truncate">${escapeHtml(e)} • ${d.toUpperCase()}</div></button>`).join('');
+      document.querySelectorAll('.pick-lang-btn').forEach(b => b.addEventListener('click', () => { document.getElementById('trans-target').value = b.dataset.pickLang; showToast(`اللغة المختارة: ${b.dataset.pickLang}`); }));
+      const sel = document.getElementById('trans-target');
+      if (!sel.options.length) { sel.innerHTML = WORLD_LANGUAGES.map(([c,n,e]) => `<option value="${escapeHtml(n)}">${escapeHtml(n)} (${escapeHtml(e)})</option>`).join(''); sel.value = 'English'; }
+    }
+    function renderTools() {
+      document.getElementById('kb-list').innerHTML = state.kb.map(k => `<div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="flex justify-between"><strong class="text-xs">${escapeHtml(k.q)}</strong><button data-del-kb="${k.id}" class="text-[var(--muted-foreground)]">&times;</button></div><div class="text-xs text-[var(--muted-foreground)] mt-1">${escapeHtml(k.a)}</div></div>`).join('');
+      document.querySelectorAll('[data-del-kb]').forEach(b => b.addEventListener('click', () => { state.kb = state.kb.filter(x => x.id !== Number(b.dataset.delKb)); saveState(); renderTools(); }));
+      const ph = document.getElementById('wa-phone').value.replace(/\D/g,''), tx = encodeURIComponent(document.getElementById('wa-text').value || '');
+      document.getElementById('wa-link-output').textContent = `https://wa.me/${ph}?text=${tx}`;
+    }
+
+    // Events
+    document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+    document.getElementById('ui-lang-select').addEventListener('change', e => applyUiLang(e.target.value));
+    document.getElementById('btn-open-api').addEventListener('click', () => {
+      document.getElementById('api-provider').value = state.apiProvider;
+      document.getElementById('api-key-input').value = state.apiKey;
+      document.getElementById('api-model-input').value = state.apiModel;
+      document.getElementById('modal-api').classList.remove('hidden');
+    });
+    document.getElementById('btn-close-api').addEventListener('click', () => document.getElementById('modal-api').classList.add('hidden'));
+    document.getElementById('btn-save-api').addEventListener('click', () => {
+      state.apiProvider = document.getElementById('api-provider').value;
+      state.apiKey = document.getElementById('api-key-input').value.trim();
+      state.apiModel = document.getElementById('api-model-input').value.trim() || 'gemini-2.5-flash';
+      saveState(); document.getElementById('modal-api').classList.add('hidden'); showToast('تم حفظ إعدادات AI ✓');
+    });
+
+    document.getElementById('btn-reply-all').addEventListener('click', async () => {
+      const pend = state.commentQueue.filter(q => q.status === 'pending' && getPlatform(q.platform).enabled);
+      if (!pend.length) { showToast('تم الرد على جميع المعلّقين مسبقاً ✓'); return; }
+      for (const item of pend) {
+        item.reply = await solveQuestionAI(item.text, getPlatform(item.platform).name, item.kind);
+        item.status = 'replied';
+      }
+      saveState(); renderSocials(); showToast(`⚡ تم حل والرد على ${pend.length} تعليق ورسالة فوراً!`);
+    });
+    document.getElementById('btn-sim-incoming').addEventListener('click', () => {
+      const pool = [
+        ['facebook','comment','عمر الدوسري','كم سعر الطقم كامل مع الشحن؟'],
+        ['tiktok','comment','ريم القحطاني','هل باقي متوفر من هذا المنتج بالفيديو؟'],
+        ['instagram','dm','ليلى حسن','أبغى أطلب حبتين للرياض كم التوصيل؟'],
+        ['youtube','comment','سامي ناصر','هل يوجد ضمان واسترجاع؟'],
+        ['threads','comment','Majid A.','How can I order from your store?'],
+      ];
+      const [platform, kind, sender, text] = pool[Math.floor(Math.random() * pool.length)];
+      state.commentQueue.unshift({ id:'q'+Date.now(), platform, kind, sender, text, reply:'', status:'pending', time:nowTime() });
+      saveState(); renderSocials(); showToast(`📩 وصل ${kind==='comment'?'تعليق':'رسالة'} جديدة من ${sender}`);
+    });
+    document.getElementById('btn-solve-direct').addEventListener('click', async () => {
+      const txt = document.getElementById('solver-input').value.trim(); if (!txt) return;
+      const p = getPlatform(document.getElementById('solver-platform').value);
+      const kind = document.getElementById('solver-kind').value;
+      const ans = await solveQuestionAI(txt, p.name, kind);
+      document.getElementById('solver-output-text').textContent = ans;
+      document.getElementById('solver-output-box').classList.remove('hidden');
+    });
+    document.getElementById('btn-copy-solver').addEventListener('click', () => { navigator.clipboard?.writeText(document.getElementById('solver-output-text').textContent); showToast('تم نسخ الرد ✓'); });
+    document.getElementById('btn-solver-to-kb').addEventListener('click', () => {
+      state.kb.unshift({ id:Date.now(), q:document.getElementById('solver-input').value.trim().slice(0,50), a:document.getElementById('solver-output-text').textContent });
+      saveState(); renderTools(); showToast('تم حفظ الحل في قاعدة المعرفة 🧠');
+    });
+
+    document.getElementById('inbox-search').addEventListener('input', renderInbox);
+    document.getElementById('inbox-reply-form').addEventListener('submit', e => {
+      e.preventDefault(); const c = state.conversations.find(x => x.id === state.selectedConvId); const i = document.getElementById('inbox-reply-input');
+      if (!c || !i.value.trim()) return; c.messages.push({role:'ai', text:i.value.trim(), time:nowTime()}); c.preview = i.value.trim(); i.value=''; saveState(); renderInbox();
+    });
+    document.getElementById('btn-ai-suggest').addEventListener('click', async () => {
+      const c = state.conversations.find(x => x.id === state.selectedConvId); if (!c) return;
+      const last = [...c.messages].reverse().find(m => m.role === 'customer')?.text || '';
+      document.getElementById('inbox-reply-input').value = await solveQuestionAI(last, getPlatform(c.channel).name, 'dm');
+    });
+    document.getElementById('btn-ai-translate-reply').addEventListener('click', async () => {
+      const c = state.conversations.find(x => x.id === state.selectedConvId); const i = document.getElementById('inbox-reply-input');
+      if (!c || !i.value.trim()) return; i.value = await solveQuestionAI(i.value.trim(), c.channel, 'dm', c.lang);
+    });
+    document.getElementById('btn-learn-reply').addEventListener('click', () => {
+      const c = state.conversations.find(x => x.id === state.selectedConvId); const v = document.getElementById('inbox-reply-input').value.trim();
+      if (!c || !v) return; state.kb.unshift({id:Date.now(), q:c.preview.slice(0,50), a:v}); saveState(); renderTools(); showToast('تم حفظ الرد في المعرفة 🧠');
+    });
+    document.getElementById('btn-escalate-ticket').addEventListener('click', () => {
+      const c = state.conversations.find(x => x.id === state.selectedConvId); if (!c) return; c.status='escalated'; saveState(); renderInbox(); showToast('تم تحويل المحادثة لتذكرة فريق 🎫');
+    });
+
+    document.getElementById('btn-save-agent').addEventListener('click', () => {
+      state.agent.name = document.getElementById('cfg-agent-name').value.trim() || state.agent.name;
+      state.agent.business = document.getElementById('cfg-business-name').value.trim() || state.agent.business;
+      state.agent.tone = document.getElementById('cfg-tone').value;
+      state.agent.commentSig = document.getElementById('cfg-comment-sig').value.trim();
+      state.agent.greeting = document.getElementById('cfg-greeting').value;
+      saveState(); renderSetup(); showToast('تم حفظ وتفعيل الوكيل ✓');
+    });
+    document.getElementById('btn-copy-embed').addEventListener('click', () => { navigator.clipboard?.writeText(document.getElementById('embed-code-preview').textContent); showToast('تم نسخ الكود ✓'); });
+    document.getElementById('sandbox-form').addEventListener('submit', async e => {
+      e.preventDefault(); const i = document.getElementById('sandbox-input'); if (!i.value.trim()) return;
+      const t = i.value.trim(); i.value=''; addSandboxMsg('user', t); addSandboxMsg('ai', await solveQuestionAI(t, 'التواصل الاجتماعي', 'comment'));
+    });
+    document.getElementById('btn-clear-sandbox').addEventListener('click', () => { document.getElementById('sandbox-messages').innerHTML=''; addSandboxMsg('ai', state.agent.greeting); });
+
+    document.getElementById('ledger-form').addEventListener('submit', e => {
+      e.preventDefault(); state.ledger.unshift({id:Date.now(), date:new Date().toISOString().slice(0,10), desc:document.getElementById('led-desc').value.trim(), type:document.getElementById('led-type').value, amount:Number(document.getElementById('led-amount').value)});
+      e.target.reset(); saveState(); renderAccounting();
+    });
+    document.getElementById('btn-export-csv').addEventListener('click', () => {
+      const csv='date,desc,type,amount\n'+state.ledger.map(r=>`${r.date},"${r.desc}",${r.type},${r.amount}`).join('\n');
+      const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'})); a.download='wakeel-ledger.csv'; a.click();
+    });
+    ['inv-customer','inv-item','inv-price','inv-tax-rate'].forEach(id => document.getElementById(id).addEventListener('input', updateInvoicePreview));
+    ['calc-base','calc-discount','calc-pos'].forEach(id => document.getElementById(id).addEventListener('input', updateCalc));
+    document.getElementById('btn-print-invoice').addEventListener('click', () => { updateInvoicePreview(); window.print(); });
+    document.getElementById('btn-record-invoice').addEventListener('click', () => { const {cust,item,total}=updateInvoicePreview(); state.ledger.unshift({id:Date.now(), date:new Date().toISOString().slice(0,10), desc:`فاتورة: ${cust} — ${item}`, type:'income', amount:total}); saveState(); renderAccounting(); showToast('تم قيد الفاتورة كإيراد ✓'); });
+
+    document.getElementById('lang-search').addEventListener('input', renderLanguages);
+    document.getElementById('btn-translate').addEventListener('click', async () => {
+      const txt=document.getElementById('trans-source').value.trim(), target=document.getElementById('trans-target').value;
+      const out=document.getElementById('trans-output');
+      if (state.apiProvider !== 'demo' && state.apiKey.trim()) { out.textContent = await solveQuestionAI(txt, 'Social', 'dm', target); }
+      else { out.textContent = target==='English' ? 'Hello! Price includes fast 48h delivery. Send your item & city to order!' : `[ترجمة إلى ${target}]: ${txt}\n(اربط مفتاح AI للترجمة الحية لجميع الـ ${WORLD_LANGUAGES.length} لغة!)`; }
+    });
+
+    document.getElementById('kb-form').addEventListener('submit', e => {
+      e.preventDefault(); state.kb.unshift({id:Date.now(), q:document.getElementById('kb-q').value.trim(), a:document.getElementById('kb-a').value.trim()});
+      e.target.reset(); saveState(); renderTools(); showToast('تم الحفظ في المعرفة ✓');
+    });
+    ['wa-phone','wa-text'].forEach(id => document.getElementById(id).addEventListener('input', renderTools));
+    document.getElementById('btn-copy-wa').addEventListener('click', () => { navigator.clipboard?.writeText(document.getElementById('wa-link-output').textContent); showToast('تم نسخ الرابط ✓'); });
+    document.getElementById('btn-gen-script').addEventListener('click', () => {
+      const b=document.getElementById('cs-script-output'); b.classList.remove('hidden');
+      b.textContent=`أهلاً بك في ${state.agent.business}! شكراً لتعليقك 😊\nأرسلنا لك السعر والتفاصيل الكاملة في الخاص 📩\nوللطلب الفوري أرسل: اسم المنتج + المدينة + رقم الجوال.`;
+    });
+
+    renderSocials(); renderInbox(); renderSetup(); renderAccounting(); renderLanguages(); renderTools();
+    addSandboxMsg('ai', state.agent.greeting);
+    switchTab(state.activeTab || 'socials');
+    // Subscription Modal Logic
+    const modalSub = document.getElementById("modal-subscribe");
+    const openSubBtn = document.getElementById("btn-open-subscribe");
+    const openSubCardBtn = document.getElementById("btn-card-subscribe");
+    const closeSubBtn = document.getElementById("btn-close-subscribe");
+    if (openSubBtn && modalSub) openSubBtn.addEventListener("click", () => modalSub.classList.remove("hidden"));
+    if (openSubCardBtn && modalSub) openSubCardBtn.addEventListener("click", () => modalSub.classList.remove("hidden"));
+    if (closeSubBtn && modalSub) closeSubBtn.addEventListener("click", () => modalSub.classList.add("hidden"));
+    if (modalSub) modalSub.addEventListener("click", (e) => { if (e.target === modalSub) modalSub.classList.add("hidden"); });
+    document.querySelectorAll("[data-copy-text]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const val = btn.getAttribute("data-copy-text");
+        if (navigator.clipboard) navigator.clipboard.writeText(val).catch(() => {});
+        showToast("تم النسخ: " + val);
+      });
+    });
+  </script>
+
+  <!-- Subscription & Payment Section -->
+  <section id="subscription-section" class="no-print max-w-7xl mx-auto px-3 sm:px-5 pb-8">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold">الباقة المميزة — الاشتراك الشهري</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1">تفعيل كامل للمنصة والرد التلقائي على جميع منصات التواصل من أي جوال.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-xl sm:text-2xl font-extrabold text-blue-600">50$ <span class="text-xs font-normal text-[var(--muted-foreground)]">/ شهر</span></span>
+          <button id="btn-card-subscribe" type="button" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition cursor-pointer">اشترك الآن</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3.5 space-y-2">
+          <div class="font-bold text-sm">📱 محفظة جيب (Jeeb)</div>
+          <div class="flex items-center justify-between gap-2 bg-[var(--card)] border border-[var(--border)] rounded-lg px-2.5 py-2">
+            <code class="font-mono font-bold text-sm" dir="ltr">7841292</code>
+            <button type="button" data-copy-text="7841292" class="text-blue-600 font-bold hover:underline cursor-pointer">نسخ</button>
+          </div>
+        </div>
+
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3.5 space-y-2">
+          <div class="font-bold text-sm">🪙 بايننس (Binance - BEP20)</div>
+          <div class="text-[var(--muted-foreground)]">الشبكة: <strong dir="ltr">BSC (BNB Smart Chain BEP20)</strong></div>
+          <div class="flex items-center justify-between gap-2 bg-[var(--card)] border border-[var(--border)] rounded-lg px-2.5 py-2">
+            <code class="font-mono text-[11px] break-all" dir="ltr">0x0907618b4a245999999453bb84e901afdbbabcf2</code>
+            <button type="button" data-copy-text="0x0907618b4a245999999453bb84e901afdbbabcf2" class="shrink-0 text-blue-600 font-bold hover:underline cursor-pointer">نسخ</button>
+          </div>
+        </div>
+
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3.5 space-y-2">
+          <div class="font-bold text-sm">🌍 جميع البنوك والدول (واتساب)</div>
+          <p class="text-[var(--muted-foreground)]">للمحافظات الجنوبية وخارج اليمن وجميع البنوك:</p>
+          <div class="flex items-center justify-between gap-2 bg-[var(--card)] border border-[var(--border)] rounded-lg px-2.5 py-2">
+            <code class="font-mono font-bold" dir="ltr">+967776569023</code>
+            <a href="https://wa.me/967776569023?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D9%88%D9%83%D9%8A%D9%84%20AI%20(50%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%2F%D8%B4%D9%87%D8%B1)" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1 rounded-lg font-bold">واتساب</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal: Subscribe -->
+  <div id="modal-subscribe" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl w-full max-w-lg p-5 space-y-4 shadow-xl">
+      <div class="flex items-center justify-between border-b border-[var(--border)] pb-3">
+        <h3 class="text-base font-bold">تفعيل الاشتراك الشهري — 50 دولار</h3>
+        <button id="btn-close-subscribe" type="button" class="text-[var(--muted-foreground)] text-xl leading-none cursor-pointer">&times;</button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+          <div class="font-bold">1. محفظة جيب (Jeeb):</div>
+          <div class="flex items-center justify-between">
+            <code class="font-mono font-bold text-sm" dir="ltr">7841292</code>
+            <button type="button" data-copy-text="7841292" class="text-blue-600 font-bold cursor-pointer">نسخ الرقم</button>
+          </div>
+        </div>
+        <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+          <div class="font-bold">2. بايننس Binance (شبكة BSC / BEP20):</div>
+          <div class="flex items-center justify-between gap-2">
+            <code class="font-mono text-[11px] break-all" dir="ltr">0x0907618b4a245999999453bb84e901afdbbabcf2</code>
+            <button type="button" data-copy-text="0x0907618b4a245999999453bb84e901afdbbabcf2" class="shrink-0 text-blue-600 font-bold cursor-pointer">نسخ العنوان</button>
+          </div>
+        </div>
+        <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+          <div class="font-bold">3. التحويل عبر جميع البنوك / المحافظات الجنوبية وخارج اليمن:</div>
+          <p class="text-[var(--muted-foreground)]">تواصل مباشرة عبر الواتساب لإتمام التحويل وتأكيد الاشتراك:</p>
+          <a href="https://wa.me/967776569023?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D9%81%D8%B9%D9%8A%D9%84%20%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%88%D9%83%D9%8A%D9%84%20AI%20(%2450%2F%D8%B4%D9%87%D8%B1)" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl mt-1">
+            💬 إرسال تأكيد الدفع عبر واتساب (+967776569023)
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
