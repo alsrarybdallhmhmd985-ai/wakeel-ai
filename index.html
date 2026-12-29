@@ -908,33 +908,35 @@
     addSandboxMsg('ai', state.agent.greeting);
     switchTab(state.activeTab || 'socials');
     // Subscription Modal Logic
-    const modalSub = document.getElementById("modal-subscribe");
-    const openSubBtn = document.getElementById("btn-open-subscribe");
-    const openSubCardBtn = document.getElementById("btn-card-subscribe");
-    const closeSubBtn = document.getElementById("btn-close-subscribe");
-    const openActBtn = document.getElementById("btn-open-activate");
-    const applyActBtn = document.getElementById("btn-apply-activation");
-    if (openActBtn && modalSub) openActBtn.addEventListener("click", () => { modalSub.classList.remove("hidden"); setTimeout(() => document.getElementById("activation-code-input")?.focus(), 100); });
-    if (applyActBtn) applyActBtn.addEventListener("click", () => applyActivationCode(document.getElementById("activation-code-input")?.value || "", false));
-    try {
-      const urlAct = new URLSearchParams(window.location.search).get("activate");
-      if (urlAct) {
-        if (applyActivationCode(urlAct, false)) {
-          const cleanUrl = window.location.pathname;
-          window.history.replaceState({}, "", cleanUrl);
+    document.addEventListener("DOMContentLoaded", () => {
+      const modalSub = document.getElementById("modal-subscribe");
+      const openSubBtn = document.getElementById("btn-open-subscribe");
+      const openSubCardBtn = document.getElementById("btn-card-subscribe");
+      const closeSubBtn = document.getElementById("btn-close-subscribe");
+      const openActBtn = document.getElementById("btn-open-activate");
+      const applyActBtn = document.getElementById("btn-apply-activation");
+      if (openActBtn && modalSub) openActBtn.addEventListener("click", () => { modalSub.classList.remove("hidden"); setTimeout(() => document.getElementById("activation-code-input")?.focus(), 100); });
+      if (applyActBtn) applyActBtn.addEventListener("click", () => applyActivationCode(document.getElementById("activation-code-input")?.value || "", false));
+      try {
+        const urlAct = new URLSearchParams(window.location.search).get("activate");
+        if (urlAct) {
+          if (applyActivationCode(urlAct, false)) {
+            const cleanUrl = window.location.pathname;
+            window.history.replaceState({}, "", cleanUrl);
+          }
         }
-      }
-    } catch (e) {}
-    refreshSubscriptionUI();
-    if (openSubBtn && modalSub) openSubBtn.addEventListener("click", () => modalSub.classList.remove("hidden"));
-    if (openSubCardBtn && modalSub) openSubCardBtn.addEventListener("click", () => modalSub.classList.remove("hidden"));
-    if (closeSubBtn && modalSub) closeSubBtn.addEventListener("click", () => modalSub.classList.add("hidden"));
-    if (modalSub) modalSub.addEventListener("click", (e) => { if (e.target === modalSub) modalSub.classList.add("hidden"); });
-    document.querySelectorAll("[data-copy-text]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const val = btn.getAttribute("data-copy-text");
-        if (navigator.clipboard) navigator.clipboard.writeText(val).catch(() => {});
-        showToast("تم النسخ: " + val);
+      } catch (e) {}
+      refreshSubscriptionUI();
+      if (openSubBtn && modalSub) openSubBtn.addEventListener("click", () => modalSub.classList.remove("hidden"));
+      if (openSubCardBtn && modalSub) openSubCardBtn.addEventListener("click", () => modalSub.classList.remove("hidden"));
+      if (closeSubBtn && modalSub) closeSubBtn.addEventListener("click", () => modalSub.classList.add("hidden"));
+      if (modalSub) modalSub.addEventListener("click", (e) => { if (e.target === modalSub) modalSub.classList.add("hidden"); });
+      document.querySelectorAll("[data-copy-text]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const val = btn.getAttribute("data-copy-text");
+          if (navigator.clipboard) navigator.clipboard.writeText(val).catch(() => {});
+          showToast("تم النسخ: " + val);
+        });
       });
     });
   </script>
