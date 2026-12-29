@@ -1,0 +1,10 @@
+{
+  "name": "إدارة وكيل AI — التطبيق المصغر",
+  "short_name": "إدارة وكيل AI",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#2563eb",
+  "dir": "rtl",
+  "lang": "ar"
+}

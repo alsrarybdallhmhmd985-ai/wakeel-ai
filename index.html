@@ -73,17 +73,22 @@
 
   <main class="no-print max-w-7xl mx-auto px-3 sm:px-5 py-4 space-y-4">
 <!-- Subscription Banner -->
-    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+    <div id="sub-status-banner" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
       <div class="space-y-1">
         <div class="flex items-center gap-2 flex-wrap">
-          <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-blue-600 text-white">اشتراك شهري</span>
-          <h2 class="text-sm sm:text-base font-bold">الباقة المميزة — 50 دولار / شهرياً</h2>
+          <span id="sub-badge" class="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-500 text-white">🔒 وضع المعاينة</span>
+          <h2 id="sub-title" class="text-sm sm:text-base font-bold">الباقة المميزة — 50 دولار / شهرياً</h2>
         </div>
-        <p class="text-xs text-[var(--muted-foreground)]">الدفع متاح عبر محفظة جيب، بايننس (BEP20)، أو التحويل عبر الواتساب لجميع البنوك والدول.</p>
+        <p id="sub-desc" class="text-xs text-[var(--muted-foreground)]">لفتح جميع الخدمات (صندوق الرسائل، إعداد الوكيل، المحاسبة، +114 لغة، الأدوات) اشترك أو أدخل كود التفعيل.</p>
       </div>
-      <button id="btn-open-subscribe" type="button" class="shrink-0 bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition cursor-pointer">
-        💳 اشترك الآن (50$ / شهر)
-      </button>
+      <div class="flex items-center gap-2 shrink-0 flex-wrap">
+        <button id="btn-open-activate" type="button" class="bg-[var(--background)] border border-[var(--border)] hover:bg-black/5 text-xs font-bold px-3 py-2.5 rounded-xl transition cursor-pointer">
+          🔑 لدي كود تفعيل
+        </button>
+        <button id="btn-open-subscribe" type="button" class="bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition cursor-pointer">
+          💳 اشترك الآن (50$ / شهر)
+        </button>
+      </div>
     </div>
     <div id="toast" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-50 bg-[var(--foreground)] text-[var(--background)] px-4 py-2 rounded-xl text-xs font-medium shadow-lg max-w-[90vw] text-center"></div>
 
@@ -514,7 +519,92 @@
     }
 
     // Tabs & Language
+    const WAKEEL_SECRET = "WAKEEL_AI_2026_PRO_KEY_985";
+    function wakeelSign(str) {
+      let h1 = 0x811c9dc5, h2 = 0x9e3779b9;
+      const full = str + "|" + WAKEEL_SECRET;
+      for (let i = 0; i < full.length; i++) {
+        const c = full.charCodeAt(i);
+        h1 = Math.imul(h1 ^ c, 0x01000193);
+        h2 = Math.imul(h2 ^ (c + i), 0x85ebca6b);
+      }
+      return ((h1 >>> 0).toString(16).padStart(8, "0") + (h2 >>> 0).toString(16).padStart(8, "0")).slice(0, 12);
+    }
+    function verifyWakeelToken(token) {
+      try {
+        if (!token || !token.startsWith("WK-")) return null;
+        const body = token.slice(3).trim();
+        const dot = body.lastIndexOf(".");
+        if (dot <= 0) return null;
+        const b64 = body.slice(0, dot), sig = body.slice(dot + 1);
+        if (wakeelSign(b64) !== sig) return null;
+        const norm = b64.replace(/-/g, "+").replace(/_/g, "/");
+        const jsonStr = decodeURIComponent(escape(atob(norm)));
+        const data = JSON.parse(jsonStr);
+        if (!data || !data.e || Date.now() > Number(data.e)) return { expired: true, data };
+        return { valid: true, data };
+      } catch (e) { return null; }
+    }
+    function getActiveSub() {
+      try {
+        const raw = localStorage.getItem("wakeel_subscription_v1");
+        if (!raw) return null;
+        const res = verifyWakeelToken(raw);
+        if (res && res.valid) return res.data;
+      } catch (e) {}
+      return null;
+    }
+    function isServiceAllowed(tabId) {
+      if (tabId === "socials") return true;
+      const sub = getActiveSub();
+      if (!sub || !Array.isArray(sub.s)) return false;
+      return sub.s.includes("*") || sub.s.includes(tabId);
+    }
+    function refreshSubscriptionUI() {
+      const sub = getActiveSub();
+      const badge = document.getElementById("sub-badge");
+      const title = document.getElementById("sub-title");
+      const desc = document.getElementById("sub-desc");
+      if (sub) {
+        const exp = new Date(sub.e).toLocaleDateString("ar-EG", { year: "numeric", month: "short", day: "numeric" });
+        if (badge) { badge.textContent = "✅ اشتراك فعّال"; badge.className = "px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-600 text-white"; }
+        if (title) title.textContent = `مرحباً ${sub.n || "مشتركنا العزيز"} — الباقة المميزة مفعّلة`;
+        if (desc) desc.textContent = `الاشتراك ساري حتى ${exp} • جميع الخدمات المصرح بها مفتوحة لك.`;
+      } else {
+        if (badge) { badge.textContent = "🔒 وضع المعاينة"; badge.className = "px-2 py-0.5 rounded-full text-xs font-bold bg-amber-500 text-white"; }
+      }
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        const allowed = isServiceAllowed(b.dataset.tab);
+        b.style.opacity = allowed ? "1" : "0.65";
+        if (!allowed && !b.dataset.origText) b.dataset.origText = b.textContent;
+        if (b.dataset.origText) b.textContent = allowed ? b.dataset.origText : "🔒 " + b.dataset.origText;
+      });
+    }
+    function applyActivationCode(code, silent) {
+      const res = verifyWakeelToken(code);
+      const msg = document.getElementById("activation-msg");
+      if (res && res.valid) {
+        try { localStorage.setItem("wakeel_subscription_v1", code.trim()); } catch (e) {}
+        refreshSubscriptionUI();
+        if (msg) { msg.textContent = "✅ تم تفعيل الاشتراك بنجاح!"; msg.className = "text-[11px] text-emerald-600 font-bold"; msg.classList.remove("hidden"); }
+        if (!silent) showToast("تم تفعيل اشتراكك بنجاح ✓");
+        setTimeout(() => { document.getElementById("modal-subscribe")?.classList.add("hidden"); }, 800);
+        return true;
+      }
+      if (res && res.expired) {
+        if (msg) { msg.textContent = "⚠️ هذا الكود منتهي الصلاحية. يرجى تجديد الاشتراك."; msg.className = "text-[11px] text-amber-600 font-bold"; msg.classList.remove("hidden"); }
+      } else {
+        if (msg) { msg.textContent = "❌ كود التفعيل غير صحيح."; msg.className = "text-[11px] text-red-600 font-bold"; msg.classList.remove("hidden"); }
+      }
+      return false;
+    }
+
     function switchTab(id) {
+      if (!isServiceAllowed(id)) {
+        showToast("🔒 هذه الخدمة للمشتركين فقط — اشترك أو أدخل كود التفعيل");
+        document.getElementById("modal-subscribe")?.classList.remove("hidden");
+        id = "socials";
+      }
       state.activeTab = id; saveState();
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
       document.getElementById(`tab-${id}`)?.classList.remove('hidden');
@@ -821,6 +911,20 @@
     const openSubBtn = document.getElementById("btn-open-subscribe");
     const openSubCardBtn = document.getElementById("btn-card-subscribe");
     const closeSubBtn = document.getElementById("btn-close-subscribe");
+    const openActBtn = document.getElementById("btn-open-activate");
+    const applyActBtn = document.getElementById("btn-apply-activation");
+    if (openActBtn && modalSub) openActBtn.addEventListener("click", () => { modalSub.classList.remove("hidden"); setTimeout(() => document.getElementById("activation-code-input")?.focus(), 100); });
+    if (applyActBtn) applyActBtn.addEventListener("click", () => applyActivationCode(document.getElementById("activation-code-input")?.value || "", false));
+    try {
+      const urlAct = new URLSearchParams(window.location.search).get("activate");
+      if (urlAct) {
+        if (applyActivationCode(urlAct, false)) {
+          const cleanUrl = window.location.pathname;
+          window.history.replaceState({}, "", cleanUrl);
+        }
+      }
+    } catch (e) {}
+    refreshSubscriptionUI();
     if (openSubBtn && modalSub) openSubBtn.addEventListener("click", () => modalSub.classList.remove("hidden"));
     if (openSubCardBtn && modalSub) openSubCardBtn.addEventListener("click", () => modalSub.classList.remove("hidden"));
     if (closeSubBtn && modalSub) closeSubBtn.addEventListener("click", () => modalSub.classList.add("hidden"));
@@ -886,6 +990,14 @@
         <button id="btn-close-subscribe" type="button" class="text-[var(--muted-foreground)] text-xl leading-none cursor-pointer">&times;</button>
       </div>
       <div class="space-y-3 text-xs">
+        <div class="p-3 rounded-xl bg-blue-500/10 border border-blue-500/30 space-y-2">
+          <div class="font-bold text-blue-600">🔑 هل لديك كود تفعيل من الإدارة؟</div>
+          <div class="flex gap-2">
+            <input id="activation-code-input" type="text" dir="ltr" placeholder="WK-..." class="flex-1 bg-[var(--background)] border border-[var(--border)] rounded-lg px-2.5 py-2 text-xs font-mono" />
+            <button id="btn-apply-activation" type="button" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-3 py-2 rounded-lg cursor-pointer shrink-0">تفعيل</button>
+          </div>
+          <p id="activation-msg" class="text-[11px] hidden"></p>
+        </div>
         <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1.5">
           <div class="font-bold">1. محفظة جيب (Jeeb):</div>
           <div class="flex items-center justify-between">
